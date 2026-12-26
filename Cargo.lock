@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "beonux-core"
+name = "beonux-decisions"
 version = "0.0.1"

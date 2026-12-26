@@ -1,6 +1,6 @@
 //! Which copy a rollback starts, and where that differs from beonux-upgrade today.
 
-use beonux_core::{is_fallback, version_rank};
+use beonux_decisions::{is_fallback, version_rank};
 
 type Copy = (u128, bool);
 

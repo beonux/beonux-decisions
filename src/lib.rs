@@ -18,7 +18,7 @@
 /// reads the text must refuse a development build with that number.
 ///
 /// ```
-/// use beonux_core::version_rank;
+/// use beonux_decisions::version_rank;
 ///
 /// let dev = version_rank(0, 0, 1, 51);
 /// let release = version_rank(0, 0, 1, u32::MAX);
@@ -47,7 +47,7 @@ pub fn version_rank(major: u32, minor: u32, patch: u32, build: u32) -> u128 {
 /// newer version.
 ///
 /// ```
-/// use beonux_core::{is_fallback, version_rank};
+/// use beonux_decisions::{is_fallback, version_rank};
 ///
 /// let old = version_rank(0, 0, 1, u32::MAX);
 /// let new = version_rank(0, 0, 2, u32::MAX);
@@ -80,7 +80,7 @@ pub fn is_fallback(
 /// and stops again never gets that far.
 ///
 /// ```
-/// use beonux_core::has_passed_trial;
+/// use beonux_decisions::has_passed_trial;
 ///
 /// assert!(has_passed_trial(true, 0, true, 10));
 /// assert!(!has_passed_trial(true, 0, true, 3));

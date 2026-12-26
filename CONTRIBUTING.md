@@ -1,4 +1,4 @@
-# Contributing to beonux-core
+# Contributing to beonux-decisions
 
 1. Branch from `main` as `feat/v<next-version>` (never commit directly to `main`).
 2. Say what the function must do in `proofs/anneal/Spec.lean`, then write the function, then the proof.

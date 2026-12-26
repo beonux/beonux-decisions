@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   check:
-    name: Check & Test (beonux-core)
+    name: Check & Test (beonux-decisions)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

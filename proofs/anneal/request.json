@@ -3,7 +3,7 @@
   "compilation": {
     "source_root": "../../src",
     "crate_root": "lib.rs",
-    "crate_name": "beonux_core",
+    "crate_name": "beonux_decisions",
     "edition": "2021",
     "source_files": ["lib.rs"]
   },

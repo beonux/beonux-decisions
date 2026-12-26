@@ -1,6 +1,6 @@
 //! When a new system may be kept, and when it must not be.
 
-use beonux_core::has_passed_trial;
+use beonux_decisions::has_passed_trial;
 
 #[test]
 fn keeps_a_system_that_starts_cleanly() {
@@ -8,7 +8,7 @@ fn keeps_a_system_that_starts_cleanly() {
     assert!(has_passed_trial(true, 0, true, u32::MAX));
 }
 
-/// The boot check in beonux-src today asks only whether the login screen is
+/// The boot check in beonux-core today asks only whether the login screen is
 /// running, so it keeps a system whose login screen has just started and is
 /// about to stop.
 #[test]

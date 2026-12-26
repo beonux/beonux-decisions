@@ -1,4 +1,4 @@
-# beonux-core Agent Instructions
+# beonux-decisions Agent Instructions
 
 This crate holds the decisions beonux makes about versions, updates and disks. Other repositories do the work; they ask this crate what to do.
 

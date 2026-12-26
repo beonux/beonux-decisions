@@ -1,4 +1,4 @@
-# Development (beonux-core)
+# Development (beonux-decisions)
 
 | Command | What it does | Needs |
 | :--- | :--- | :--- |

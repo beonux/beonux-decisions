@@ -1,6 +1,6 @@
 //! The answers `compare_versions` in beonux-upgrade gives today, kept by `version_rank`.
 
-use beonux_core::version_rank;
+use beonux_decisions::version_rank;
 use std::cmp::Ordering::{self, Equal, Greater, Less};
 
 const RELEASE: u32 = u32::MAX;

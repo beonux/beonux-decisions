@@ -4,17 +4,17 @@
   <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="beonux b logo" width="128" />
 </p>
 
-<h1 align="center">beonux-core</h1>
+<h1 align="center">beonux-decisions</h1>
 
 <p align="center">
   The decisions beonux makes about versions, updates and disks, written in Rust and checked against proofs.
 </p>
 
 <p align="center">
-  <a href="https://github.com/beonux/beonux-core/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-core/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
-  <a href="https://github.com/beonux/beonux-core/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-decisions/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-decisions/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-decisions/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-core"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-core?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-decisions"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-decisions?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT or Apache-2.0" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/Rust-93450a.svg?style=for-the-badge&amp;logo=rust" alt="Rust" height="28" /></a>
 </p>
@@ -33,9 +33,9 @@
 - [Requirements](#requirements)
 - [Quick Start](#quick-start)
 
-**The beonux-core ecosystem**
+**The beonux-decisions ecosystem**
 
-- [The beonux-core ecosystem](#the-beonux-core-ecosystem)
+- [The beonux-decisions ecosystem](#the-beonux-decisions-ecosystem)
 
 **Library reference**
 
@@ -48,7 +48,7 @@
 
 **Operational**
 
-- [When not to use beonux-core](#when-not-to-use-beonux-core)
+- [When not to use beonux-decisions](#when-not-to-use-beonux-decisions)
 - [Development](#development)
 - [Security](#security)
 - [Documentation](#documentation)
@@ -63,7 +63,7 @@ This is a Rust library for the other beonux repositories. It is not on crates.io
 
 ```toml
 [dependencies]
-beonux-core = { git = "https://github.com/beonux/beonux-core", rev = "<commit>" }
+beonux-decisions = { git = "https://github.com/beonux/beonux-decisions", rev = "<commit>" }
 ```
 
 ---
@@ -77,14 +77,14 @@ Rust 1.85 or later. The library has no dependencies and does not use the standar
 ## Quick Start
 
 ```sh
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git
-cd beonux-core
+git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-decisions.git
+cd beonux-decisions
 make test
 ```
 
 ---
 
-## The beonux-core ecosystem
+## The beonux-decisions ecosystem
 
 Start with the [beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
 
@@ -93,14 +93,14 @@ Start with the [beonux website](https://beonux.github.io/) for a desktop tour, o
 | Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
 | Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
 | Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
-| Install | [beonux-src](https://github.com/beonux/beonux-src) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
 | Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
 | Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the beonux boot splash. |
 | Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
 | Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
 | Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
 | Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
-| System | [beonux-core](https://github.com/beonux/beonux-core) | Read the decisions the other tools rely on, and their proofs. |
+| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
 | Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
 | Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
 | Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
@@ -124,7 +124,7 @@ Start with the [beonux website](https://beonux.github.io/) for a desktop tour, o
 
 | Repository | What it does | Checked by |
 | :--- | :--- | :--- |
-| beonux-core | Decides | Tests, and proofs about the compiled code |
+| beonux-decisions | Decides | Tests, and proofs about the compiled code |
 | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Reads the system and carries out updates | Tests, and proofs about a separate model |
 
 ---
@@ -160,7 +160,7 @@ None. The caller passes everything a function needs.
 ## Examples
 
 ```rust
-use beonux_core::version_rank;
+use beonux_decisions::version_rank;
 
 let dev = version_rank(0, 0, 1, 51); // 0.0.1-dev.51
 let release = version_rank(0, 0, 1, u32::MAX); // 0.0.1
@@ -170,9 +170,9 @@ assert!(dev < release && release < next);
 
 ---
 
-## When not to use beonux-core
+## When not to use beonux-decisions
 
-This is not the operating system. "Core" means the core decisions: a small library that says yes or no. The desktop image is built in [beonux-src](https://github.com/beonux/beonux-src), and the live USB in [beonux-iso](https://github.com/beonux/beonux-iso).
+This is not the operating system. It is a small library that says yes or no. The desktop image is built in [beonux-core](https://github.com/beonux/beonux-core), and the live USB in [beonux-iso](https://github.com/beonux/beonux-iso).
 
 Do not use it to read version text: it takes numbers that have already been read. It is written for beonux, so other projects are better served by a general version library.
 
@@ -194,7 +194,7 @@ The last two need x86-64 Linux. CI runs them on every push. See [DEVELOPMENT.md]
 
 A proof covers what its specification says and nothing more. Anneal is an early release, and its authors say it is not yet a trustworthy judge of whether a program is correct. [How far to trust the proofs](docs/ASSURANCE.md) lists what is and is not covered.
 
-Report vulnerabilities through the [beonux-core security policy](SECURITY.md), not in public issues.
+Report vulnerabilities through the [beonux-decisions security policy](SECURITY.md), not in public issues.
 
 ---
 
@@ -203,7 +203,7 @@ Report vulnerabilities through the [beonux-core security policy](SECURITY.md), n
 - [The library](src/lib.rs)
 - [What each function must do](proofs/anneal/Spec.lean)
 - [How far to trust the proofs](docs/ASSURANCE.md)
-- [The beonux plan](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
+- [The beonux plan](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
 
 ---
 

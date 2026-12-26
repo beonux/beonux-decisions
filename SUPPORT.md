@@ -1,4 +1,4 @@
 # Support
 
-- **Issues:** https://github.com/beonux/beonux-core/issues
-- **Security vulnerabilities:** https://github.com/beonux/beonux-core/security/advisories/new
+- **Issues:** https://github.com/beonux/beonux-decisions/issues
+- **Security vulnerabilities:** https://github.com/beonux/beonux-decisions/security/advisories/new

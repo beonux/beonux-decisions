@@ -26,15 +26,23 @@ For `is_fallback`, given the rank of the running version and two copies of the s
 
 It follows that a rollback never moves to a newer version, never starts a copy that is on trial or has failed, and finds a copy whenever one can be used. If both copies hold the same version, the answer may be yes for both, and either will do.
 
+For `has_passed_trial`, given what is known about a system that has just started:
+
+- the function always returns, without a panic;
+- the answer is yes exactly when the list of failed services was read and is empty, and the login screen is running and has been for at least 10 seconds.
+
+It follows that a system is never kept because something could not be read.
+
 The specification finds each function by its name, so a new function cannot take its place unnoticed.
 
 ## What is not covered
 
 - **Reading version text.** The caller turns `0.0.1-dev.51` into numbers. A mistake there gives a correct answer to the wrong question.
 - **Whether a copy is good.** The caller reads that from the name of the boot entry. A wrong reading gives a wrong answer.
+- **How the system is measured.** The caller counts the failed services and times the login screen. If it measures the wrong thing, the answer is right about the wrong thing.
 - **The specification itself.** A proof cannot tell you that the specification asks for the right thing. Read `Spec.lean`; it is short on purpose.
 - **The last steps of compilation.** The proof covers the compiler's intermediate form, not the machine code made from it.
 - **Other platforms.** Anneal runs the check on x86-64 Linux.
 - **Anneal.** Version 0.2.0-alpha.19 is an early release. Its [own documentation](https://github.com/google/anneal/blob/main/docs/alpha.md) says it is not yet a trustworthy oracle for program correctness.
 
-That is why `tests/` also compares each function with a plain version of the same rule: `version_rank` at the edges of the 32-bit range, and `is_fallback` on every combination of four versions.
+That is why `tests/` also compares each function with a plain version of the same rule: `version_rank` at the edges of the 32-bit range, `is_fallback` on every combination of four versions, and `has_passed_trial` on both sides of each limit.

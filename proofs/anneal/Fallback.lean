@@ -47,11 +47,6 @@ theorem num_eval {env : SymEnv} {i n : Nat} (he : env i = u128Num n)
   rw [he] at this
   exact Val.scalar.inj this
 
-theorem and_eval (env : SymEnv) (a b : SymBool) :
-    (SymBool.bin .bitAnd a b).eval env = (a.eval env && b.eval env) := by
-  rw [SymBool.eval]
-  cases a.eval env <;> cases b.eval env <;> rfl
-
 theorem less_eval {env : SymEnv} {x y : SymScalar} {m n : Nat}
     (hx : x.eval env = ⟨.i128, false, BitVec.ofNat 128 m⟩)
     (hy : y.eval env = ⟨.i128, false, BitVec.ofNat 128 n⟩)

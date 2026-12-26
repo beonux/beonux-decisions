@@ -15,6 +15,7 @@
       { "module": "Common", "path": "Common.lean", "role": "proof" },
       { "module": "VersionRank", "path": "VersionRank.lean", "role": "proof" },
       { "module": "Fallback", "path": "Fallback.lean", "role": "proof" },
+      { "module": "Trial", "path": "Trial.lean", "role": "proof" },
       { "module": "Proof", "path": "Proof.lean", "role": "proof" }
     ]
   }

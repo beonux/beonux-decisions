@@ -115,7 +115,7 @@ Start with the [beonux website](https://beonux.github.io/) for a desktop tour, o
 | Which of two versions is newer | `version_rank` | Proved |
 | Which system a rollback starts | `is_fallback` | Proved |
 | Whether an update may be installed | None yet | Planned |
-| Whether a new system has passed its trial | None yet | Planned |
+| Whether a new system has passed its trial | `has_passed_trial` | Proved |
 | Whether a disk may be erased | None yet | Planned |
 
 ---
@@ -171,6 +171,8 @@ assert!(dev < release && release < next);
 ---
 
 ## When not to use beonux-core
+
+This is not the operating system. "Core" means the core decisions: a small library that says yes or no. The desktop image is built in [beonux-src](https://github.com/beonux/beonux-src), and the live USB in [beonux-iso](https://github.com/beonux/beonux-iso).
 
 Do not use it to read version text: it takes numbers that have already been read. It is written for beonux, so other projects are better served by a general version library.
 

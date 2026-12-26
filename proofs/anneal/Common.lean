@@ -4,6 +4,7 @@ module
 prelude
 public import Expected
 public import Anneal.MirWp
+public import Anneal.MirSymExec
 import Init.Data.BitVec.Bootstrap
 import Init.Data.BitVec.Lemmas
 import Init.Tactics
@@ -15,7 +16,7 @@ import Init.Tactics
 namespace Common
 
 open Trusted.MirAst Trusted.MirSemantics
-open Anneal.MirWp Spec
+open Anneal.MirWp Anneal.MirSymExec Spec
 
 theorem toNat_small {n : Nat} (h : n < 2 ^ 128) :
     (BitVec.ofNat 128 n).toNat = n := by
@@ -30,6 +31,11 @@ theorem u128_ok {n : Nat} (h : n < 2 ^ 128) :
     checkVal (u128Num n) (.int .i128 false) = true :=
   checkVal_int_iff.mpr ⟨_, rfl, truncateBits_of_toNat_lt (by
     rw [toNat_small h]; exact h)⟩
+
+theorem and_eval (env : SymEnv) (a b : SymBool) :
+    (SymBool.bin .bitAnd a b).eval env = (a.eval env && b.eval env) := by
+  rw [SymBool.eval]
+  cases a.eval env <;> cases b.eval env <;> rfl
 
 end Common
 

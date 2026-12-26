@@ -65,3 +65,34 @@ pub fn is_fallback(
     let other_fits = other_good & (other < running);
     candidate_fits & !(other_fits & (candidate < other))
 }
+
+/// Whether a new system has passed its trial and may be kept.
+///
+/// A new system gets a few attempts to start. If it never passes, the computer
+/// goes back to the previous one by itself, so when in doubt the answer is no.
+///
+/// `failures_known` says whether the list of failed services could be read, and
+/// `failed_services` is its length. `login_seconds` is how long the login
+/// screen has been running without a restart, in whole seconds.
+///
+/// The answer is yes when the list was read and is empty, and the login screen
+/// is running and has been for at least 10 seconds. A login screen that starts
+/// and stops again never gets that far.
+///
+/// ```
+/// use beonux_core::has_passed_trial;
+///
+/// assert!(has_passed_trial(true, 0, true, 10));
+/// assert!(!has_passed_trial(true, 0, true, 3));
+/// assert!(!has_passed_trial(false, 0, true, 10));
+/// ```
+pub fn has_passed_trial(
+    failures_known: bool,
+    failed_services: u32,
+    login_running: bool,
+    login_seconds: u32,
+) -> bool {
+    let services_fine = failures_known & (failed_services == 0);
+    let login_fine = login_running & (login_seconds >= 10);
+    services_fine & login_fine
+}

@@ -17,7 +17,7 @@ namespace Fallback
 open Trusted.MirAst Trusted.MirSemantics
 open Anneal.MirWp Anneal.MirTotal Anneal.MirSymExec Spec Common
 
-noncomputable abbrev compiled : Body := Captured.body_0
+noncomputable abbrev compiled : Body := Captured.body_1
 
 /-! ## What the compiled function computes -/
 
@@ -104,7 +104,7 @@ theorem args_eval {running : Nat} {a b : Copy} (hr : running < 2 ^ 128)
   rfl
 
 public theorem chooses_fallback : choosesFallback Captured.program := by
-  refine ⟨0, ⟨compiled, rfl, by decide⟩, fun running a b hr ha hb =>
+  refine ⟨1, ⟨compiled, rfl, by decide⟩, fun running a b hr ha hb =>
     ⟨answer running a b, ?_, ?_⟩⟩
   · have e := args_eval hr ha hb
     have ok : ValidEntryArgs compiled (args.map (SymVal.eval (envOf running a b))) := by
@@ -114,7 +114,7 @@ public theorem chooses_fallback : choosesFallback Captured.program := by
         checkArgsMatch_cons_iff.mpr ⟨_, _, rfl, rfl,
         checkArgsMatch_cons_iff.mpr ⟨_, _, rfl, u128_ok hb,
         checkArgsMatch_cons_iff.mpr ⟨_, _, rfl, rfl, rfl⟩⟩⟩⟩⟩
-    have r := (symRunSteps_entry_behavior (p := Captured.program) (defId := 0)
+    have r := (symRunSteps_entry_behavior (p := Captured.program) (defId := 1)
       rfl rfl (envOf running a b) ok run).2.2.1
     rw [e] at r
     have o : (SymVal.bool answerSym).eval (envOf running a b) =
@@ -126,7 +126,7 @@ public theorem chooses_fallback : choosesFallback Captured.program := by
 
 /-- No input makes the function panic, overflow or run for ever. -/
 public theorem always_safe :
-    BodyVerified Captured.program 0 Captured.body_0 (fun _ => True) := by
+    BodyVerified Captured.program 1 Captured.body_1 (fun _ => True) := by
   refine symRun_bodyVerified rfl rfl (symRunSteps_ret_symRun run) ?_
   intro xs valid _
   obtain ⟨a, _, rfl, ha, r⟩ := checkArgsMatch_cons_iff.mp valid

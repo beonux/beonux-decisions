@@ -17,7 +17,7 @@ namespace VersionRank
 open Trusted.MirAst Trusted.MirSemantics
 open Anneal.MirWp Anneal.MirTotal Anneal.MirSymExec Spec Common
 
-noncomputable abbrev compiled : Body := Captured.body_1
+noncomputable abbrev compiled : Body := Captured.body_0
 
 /-! ## What the compiled function computes -/
 
@@ -134,7 +134,7 @@ theorem args_eval (v : Version) (h : v.Fits) :
   rfl
 
 theorem returns_rank (v : Version) (h : v.Fits) :
-    Spec.Returns Captured.program 1
+    Spec.Returns Captured.program 0
       [u32Arg v.major, u32Arg v.minor, u32Arg v.patch, u32Arg v.build]
       (u128Num (rank v)) := by
   have e := args_eval v h
@@ -144,7 +144,7 @@ theorem returns_rank (v : Version) (h : v.Fits) :
       checkArgsMatch_cons_iff.mpr ⟨_, _, rfl, u32_ok h.2.1,
       checkArgsMatch_cons_iff.mpr ⟨_, _, rfl, u32_ok h.2.2.1,
       checkArgsMatch_cons_iff.mpr ⟨_, _, rfl, u32_ok h.2.2.2, rfl⟩⟩⟩⟩
-  have b := (symRunSteps_entry_behavior (p := Captured.program) (defId := 1)
+  have b := (symRunSteps_entry_behavior (p := Captured.program) (defId := 0)
     rfl rfl (envOf v) ok run).2.2.1
   rw [e] at b
   have o : (SymVal.scalar rankSym).eval (envOf v) = u128Num (rank v) :=
@@ -153,7 +153,7 @@ theorem returns_rank (v : Version) (h : v.Fits) :
   exact b
 
 public theorem keeps_order : keepsOrder Captured.program := by
-  refine ⟨1, ⟨compiled, rfl, by decide⟩, rank, fun v h => ⟨?_, returns_rank v h⟩, fun a b ha hb => ?_⟩
+  refine ⟨0, ⟨compiled, rfl, by decide⟩, rank, fun v h => ⟨?_, returns_rank v h⟩, fun a b ha hb => ?_⟩
   · obtain ⟨h0, h1, h2, h3⟩ := h
     have : Nat.pow 2 128 = 340282366920938463463374607431768211456 := by decide
     rw [this]; unfold rank; omega
@@ -163,7 +163,7 @@ public theorem keeps_order : keepsOrder Captured.program := by
 
 /-- No input makes the function panic, overflow or run for ever. -/
 public theorem always_safe :
-    BodyVerified Captured.program 1 Captured.body_1 (fun _ => True) := by
+    BodyVerified Captured.program 0 Captured.body_0 (fun _ => True) := by
   refine symRun_bodyVerified rfl rfl (symRunSteps_ret_symRun run) ?_
   intro xs valid _
   obtain ⟨a, _, rfl, ha, r⟩ := checkArgsMatch_cons_iff.mp valid

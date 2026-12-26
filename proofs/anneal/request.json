@@ -12,6 +12,9 @@
     "source_root": ".",
     "sources": [
       { "module": "Spec", "path": "Spec.lean", "role": "specification" },
+      { "module": "Common", "path": "Common.lean", "role": "proof" },
+      { "module": "VersionRank", "path": "VersionRank.lean", "role": "proof" },
+      { "module": "Fallback", "path": "Fallback.lean", "role": "proof" },
       { "module": "Proof", "path": "Proof.lean", "role": "proof" }
     ]
   }

@@ -113,8 +113,9 @@ Start with the [beonux website](https://beonux.github.io/) for a desktop tour, o
 | Decision | Function | Status |
 | :--- | :--- | :--- |
 | Which of two versions is newer | `version_rank` | Proved |
+| Which system a rollback starts | `is_fallback` | Proved |
 | Whether an update may be installed | None yet | Planned |
-| Whether a new system is kept or rolled back | None yet | Planned |
+| Whether a new system has passed its trial | None yet | Planned |
 | Whether a disk may be erased | None yet | Planned |
 
 ---
@@ -130,7 +131,7 @@ Start with the [beonux website](https://beonux.github.io/) for a desktop tour, o
 
 ## Benchmarks
 
-Not measured. `version_rank` is six shifts and joins on numbers, with no loops and no memory allocation.
+Not measured. Each function is a few operations on numbers, with no loops and no memory allocation.
 
 ---
 
@@ -139,6 +140,10 @@ Not measured. `version_rank` is six shifts and joins on numbers, with no loops a
 ### The proof is about the code that ships
 
 It is easy to prove something about a description of a program and then ship a program that does something else. Here, [Anneal](https://github.com/google/anneal) takes the Rust compiler's own output for this crate and checks the proof against that. If someone changes the code so that it no longer does what the specification says, CI fails.
+
+### A rollback only goes back
+
+After a rollback from 0.0.2 to 0.0.1, the newer system is still on the disk and still marked good. `is_fallback` will not choose it, so a second rollback cannot undo the first by surprise.
 
 ### Small enough to read
 

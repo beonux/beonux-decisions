@@ -13,8 +13,24 @@ open Trusted.MirAst Trusted.MirSemantics
 /-- A `u32` argument holding `n`. -/
 def u32Arg (n : Nat) : Val := .scalar ⟨.i32, false, BitVec.ofNat 128 n⟩
 
-/-- A `u128` result holding `n`. -/
-def u128Result (n : Nat) : Val := .scalar ⟨.i128, false, BitVec.ofNat 128 n⟩
+/-- A `u128` argument or result holding `n`. -/
+def u128Num (n : Nat) : Val := .scalar ⟨.i128, false, BitVec.ofNat 128 n⟩
+
+/-- A `bool` argument or result. -/
+def boolVal (b : Bool) : Val := .bool b
+
+/-- `id` is the number Anneal gave the function called `name`. Anneal writes
+`rust-path-v1::` before each name. -/
+def Named (program : Program) (name : String) (id : Nat) : Prop :=
+  ∃ body, Trusted.MirSemantics.getElem? program.bodies id = some body ∧
+    body.identity = name
+
+/-- Given `args`, function `id` returns `result`. -/
+def Returns (program : Program) (id : Nat) (args : List Val) (result : Val) : Prop :=
+  Behavior (entryProgForBody program id) { args := args }
+    (.returned ⟨result, ⟨[]⟩⟩)
+
+/-! ## `version_rank` -/
 
 /-- The four numbers of a version. -/
 structure Version where
@@ -34,21 +50,49 @@ def Older (a b : Version) : Prop :=
     (a.minor < b.minor ∨ (a.minor = b.minor ∧
       (a.patch < b.patch ∨ (a.patch = b.patch ∧ a.build < b.build)))))
 
-/-- `version_rank` returns `n` for `v`. -/
-def Ranks (program : Program) (v : Version) (n : Nat) : Prop :=
-  Behavior (entryProgForBody program 0)
-    { args := [u32Arg v.major, u32Arg v.minor, u32Arg v.patch, u32Arg v.build] }
-    (.returned ⟨u128Result n, ⟨[]⟩⟩)
-
 /-- Every version has a rank that fits in a `u128`, and ranks are ordered
 exactly as versions are. -/
 def keepsOrder (program : Program) : Prop :=
+  ∃ id, Named program "rust-path-v1::version_rank" id ∧
   ∃ rank : Version → Nat,
-    (∀ v, v.Fits → rank v < Nat.pow 2 128 ∧ Ranks program v (rank v)) ∧
+    (∀ v, v.Fits → rank v < Nat.pow 2 128 ∧
+      Returns program id
+        [u32Arg v.major, u32Arg v.minor, u32Arg v.patch, u32Arg v.build]
+        (u128Num (rank v))) ∧
     (∀ a b, a.Fits → b.Fits → (rank a < rank b ↔ Older a b))
 
+/-! ## `is_fallback` -/
+
+/-- One copy of the system: the rank of its version, and whether it is good. -/
+structure Copy where
+  rank : Nat
+  good : Bool
+
+/-- A rollback may start this copy: it is good, and older than the running
+system. -/
+def Usable (running : Nat) (copy : Copy) : Prop :=
+  copy.good = true ∧ copy.rank < running
+
+/-- The answer is yes exactly when the candidate is usable and the other copy
+is not a newer usable one. -/
+def choosesFallback (program : Program) : Prop :=
+  ∃ id, Named program "rust-path-v1::is_fallback" id ∧
+  ∀ (running : Nat) (candidate other : Copy),
+    running < Nat.pow 2 128 → candidate.rank < Nat.pow 2 128 →
+    other.rank < Nat.pow 2 128 →
+    ∃ answer : Bool,
+      Returns program id
+        [u128Num running, u128Num candidate.rank, boolVal candidate.good,
+          u128Num other.rank, boolVal other.good]
+        (boolVal answer) ∧
+      (answer = true ↔ Usable running candidate ∧
+        ¬ (Usable running other ∧ candidate.rank < other.rank))
+
+/-! ## The whole crate -/
+
 /-- What Anneal must establish. Nothing is asked of callers. -/
-def specs : Specs := ⟨fun _ _ => True, keepsOrder⟩
+def specs : Specs :=
+  ⟨fun _ _ => True, fun program => keepsOrder program ∧ choosesFallback program⟩
 
 end Spec
 

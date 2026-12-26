@@ -1,0 +1,211 @@
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="beonux b logo" width="128" />
+</p>
+
+<h1 align="center">beonux-core</h1>
+
+<p align="center">
+  The decisions beonux makes about versions, updates and disks, written in Rust and checked against proofs.
+</p>
+
+<p align="center">
+  <a href="https://github.com/beonux/beonux-core/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-core/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-core/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-core"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-core?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT or Apache-2.0" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Rust-93450a.svg?style=for-the-badge&amp;logo=rust" alt="Rust" height="28" /></a>
+</p>
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="The beonux shell on niri. Open the launcher and control centre, then switch from Dusk to Porcelain." width="100%" />
+</p>
+
+---
+
+## Contents
+
+**Getting started**
+
+- [Install](#install)
+- [Requirements](#requirements)
+- [Quick Start](#quick-start)
+
+**The beonux-core ecosystem**
+
+- [The beonux-core ecosystem](#the-beonux-core-ecosystem)
+
+**Library reference**
+
+- [Capabilities at a glance](#capabilities-at-a-glance)
+- [Ecosystem comparison](#ecosystem-comparison)
+- [Benchmarks](#benchmarks)
+- [Features](#features)
+- [Configuration](#configuration)
+- [Examples](#examples)
+
+**Operational**
+
+- [When not to use beonux-core](#when-not-to-use-beonux-core)
+- [Development](#development)
+- [Security](#security)
+- [Documentation](#documentation)
+- [Stability guarantees](#stability-guarantees)
+- [License](#license)
+
+---
+
+## Install
+
+This is a Rust library for the other beonux repositories. It is not on crates.io. Depend on an exact commit:
+
+```toml
+[dependencies]
+beonux-core = { git = "https://github.com/beonux/beonux-core", rev = "<commit>" }
+```
+
+---
+
+## Requirements
+
+Rust 1.85 or later. The library has no dependencies and does not use the standard library. Running the tests also needs Make and Python 3. Checking the proofs needs x86-64 Linux; see [Development](#development).
+
+---
+
+## Quick Start
+
+```sh
+git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git
+cd beonux-core
+make test
+```
+
+---
+
+## The beonux-core ecosystem
+
+Start with the [beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+
+| Area | Repository | What you’ll find |
+| --- | --- | --- |
+| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
+| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-src](https://github.com/beonux/beonux-src) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the beonux boot splash. |
+| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
+| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
+| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
+| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
+| System | [beonux-core](https://github.com/beonux/beonux-core) | Read the decisions the other tools rely on, and their proofs. |
+| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
+| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
+| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
+| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
+
+---
+
+## Capabilities at a glance
+
+| Decision | Function | Status |
+| :--- | :--- | :--- |
+| Which of two versions is newer | `version_rank` | Proved |
+| Whether an update may be installed | None yet | Planned |
+| Whether a new system is kept or rolled back | None yet | Planned |
+| Whether a disk may be erased | None yet | Planned |
+
+---
+
+## Ecosystem comparison
+
+| Repository | What it does | Checked by |
+| :--- | :--- | :--- |
+| beonux-core | Decides | Tests, and proofs about the compiled code |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Reads the system and carries out updates | Tests, and proofs about a separate model |
+
+---
+
+## Benchmarks
+
+Not measured. `version_rank` is six shifts and joins on numbers, with no loops and no memory allocation.
+
+---
+
+## Features
+
+### The proof is about the code that ships
+
+It is easy to prove something about a description of a program and then ship a program that does something else. Here, [Anneal](https://github.com/google/anneal) takes the Rust compiler's own output for this crate and checks the proof against that. If someone changes the code so that it no longer does what the specification says, CI fails.
+
+### Small enough to read
+
+Each function takes plain numbers and returns an answer. It cannot open a file, start a program or run out of memory. [Spec.lean](proofs/anneal/Spec.lean) says what each one must do.
+
+---
+
+## Configuration
+
+None. The caller passes everything a function needs.
+
+---
+
+## Examples
+
+```rust
+use beonux_core::version_rank;
+
+let dev = version_rank(0, 0, 1, 51); // 0.0.1-dev.51
+let release = version_rank(0, 0, 1, u32::MAX); // 0.0.1
+let next = version_rank(0, 0, 2, 1); // 0.0.2-dev.1
+assert!(dev < release && release < next);
+```
+
+---
+
+## When not to use beonux-core
+
+Do not use it to read version text: it takes numbers that have already been read. It is written for beonux, so other projects are better served by a general version library.
+
+---
+
+## Development
+
+```sh
+make test
+make anneal-setup
+make anneal
+```
+
+The last two need x86-64 Linux. CI runs them on every push. See [DEVELOPMENT.md](DEVELOPMENT.md).
+
+---
+
+## Security
+
+A proof covers what its specification says and nothing more. Anneal is an early release, and its authors say it is not yet a trustworthy judge of whether a program is correct. [How far to trust the proofs](docs/ASSURANCE.md) lists what is and is not covered.
+
+Report vulnerabilities through the [beonux-core security policy](SECURITY.md), not in public issues.
+
+---
+
+## Documentation
+
+- [The library](src/lib.rs)
+- [What each function must do](proofs/anneal/Spec.lean)
+- [How far to trust the proofs](docs/ASSURANCE.md)
+- [The beonux plan](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
+
+---
+
+## Stability guarantees
+
+None before 0.1.0. Pin an exact commit.
+
+---
+
+## License
+
+Dual-licensed under [MIT](LICENSES/MIT.txt) or [Apache 2.0](LICENSES/Apache-2.0.txt), at your option. The [beonux icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets separate terms for artwork.

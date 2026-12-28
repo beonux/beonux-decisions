@@ -32,6 +32,14 @@ theorem u128_ok {n : Nat} (h : n < 2 ^ 128) :
   checkVal_int_iff.mpr ⟨_, rfl, truncateBits_of_toNat_lt (by
     rw [toNat_small h]; exact h)⟩
 
+theorem u64_ok {n : Nat} (h : n < 18446744073709551616) :
+    checkVal (u64Arg n) (.int .i64 false) = true :=
+  checkVal_int_iff.mpr ⟨_, rfl, truncateBits_of_toNat_lt (by
+    rw [toNat_small (Nat.lt_trans h (by decide))]; exact h)⟩
+
+theorem not_eval (env : SymEnv) (x : SymBool) :
+    (SymBool.not x).eval env = !(x.eval env) := rfl
+
 theorem and_eval (env : SymEnv) (a b : SymBool) :
     (SymBool.bin .bitAnd a b).eval env = (a.eval env && b.eval env) := by
   rw [SymBool.eval]

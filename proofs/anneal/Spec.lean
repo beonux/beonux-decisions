@@ -13,6 +13,9 @@ open Trusted.MirAst Trusted.MirSemantics
 /-- A `u32` argument holding `n`. -/
 def u32Arg (n : Nat) : Val := .scalar ⟨.i32, false, BitVec.ofNat 128 n⟩
 
+/-- A `u64` argument holding `n`. -/
+def u64Arg (n : Nat) : Val := .scalar ⟨.i64, false, BitVec.ofNat 128 n⟩
+
 /-- A `u128` argument or result holding `n`. -/
 def u128Num (n : Nat) : Val := .scalar ⟨.i128, false, BitVec.ofNat 128 n⟩
 
@@ -115,12 +118,74 @@ def judgesTrial (program : Program) : Prop :=
         t.failuresKnown = true ∧ t.failedServices = 0 ∧
           t.loginRunning = true ∧ 10 ≤ t.loginSeconds)
 
+/-! ## `may_erase` -/
+
+/-- What is known about a disk. -/
+structure Disk where
+  whole : Bool
+  readOnly : Bool
+  inUse : Bool
+  bytes : Nat
+
+/-- The answer is yes exactly when it is a whole disk that can be written, that
+nothing uses, and that is large enough. -/
+def protectsDisks (program : Program) : Prop :=
+  ∃ id, Named program "rust-path-v1::may_erase" id ∧
+  ∀ (d : Disk) (needed : Nat),
+    d.bytes < 18446744073709551616 → needed < 18446744073709551616 →
+    ∃ answer : Bool,
+      Returns program id
+        [boolVal d.whole, boolVal d.readOnly, boolVal d.inUse, u64Arg d.bytes,
+          u64Arg needed]
+        (boolVal answer) ∧
+      (answer = true ↔
+        d.whole = true ∧ d.readOnly = false ∧ d.inUse = false ∧ needed ≤ d.bytes)
+
+/-! ## `is_signed_image` -/
+
+/-- A SHA-256 checksum: its first and its last 128 bits. -/
+structure Checksum where
+  first : Nat
+  last : Nat
+
+/-- Both halves fit in a `u128`. -/
+def Checksum.Fits (c : Checksum) : Prop :=
+  c.first < Nat.pow 2 128 ∧ c.last < Nat.pow 2 128
+
+/-- The answer is yes exactly when the signature is good, one image fits, and
+the two checksums are equal. -/
+def acceptsSignedImage (program : Program) : Prop :=
+  ∃ id, Named program "rust-path-v1::is_signed_image" id ∧
+  ∀ (signatureGood : Bool) (entries : Nat) (listed found : Checksum),
+    entries < 4294967296 → listed.Fits → found.Fits →
+    ∃ answer : Bool,
+      Returns program id
+        [boolVal signatureGood, u32Arg entries, u128Num listed.first,
+          u128Num listed.last, u128Num found.first, u128Num found.last]
+        (boolVal answer) ∧
+      (answer = true ↔ signatureGood = true ∧ entries = 1 ∧ listed = found)
+
+/-! ## `may_read` -/
+
+/-- The answer is yes exactly when the permissions are known, reading is
+allowed, the file is inside the chosen folder, and nothing keeps it out. -/
+def guardsFiles (program : Program) : Prop :=
+  ∃ id, Named program "rust-path-v1::may_read" id ∧
+  ∀ policyRead allowed inside leftOut : Bool,
+    ∃ answer : Bool,
+      Returns program id
+        [boolVal policyRead, boolVal allowed, boolVal inside, boolVal leftOut]
+        (boolVal answer) ∧
+      (answer = true ↔
+        policyRead = true ∧ allowed = true ∧ inside = true ∧ leftOut = false)
+
 /-! ## The whole crate -/
 
 /-- What Anneal must establish. Nothing is asked of callers. -/
 def specs : Specs :=
   ⟨fun _ _ => True, fun program =>
-    keepsOrder program ∧ choosesFallback program ∧ judgesTrial program⟩
+    keepsOrder program ∧ choosesFallback program ∧ judgesTrial program ∧
+      protectsDisks program ∧ acceptsSignedImage program ∧ guardsFiles program⟩
 
 end Spec
 

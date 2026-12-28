@@ -3,7 +3,10 @@
 module
 prelude
 public import Expected
+import Erase
 import Fallback
+import Image
+import Read
 import Trial
 import VersionRank
 
@@ -11,7 +14,8 @@ namespace Proof
 
 public theorem verify : Expected.claim := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, ?_,
-    VersionRank.keeps_order, Fallback.chooses_fallback, Trial.judges_trial⟩
+    VersionRank.keeps_order, Fallback.chooses_fallback, Trial.judges_trial,
+    Erase.protects_disks, Image.accepts_signed_image, Read.guards_files⟩
   intro id body found
   -- Anneal numbers functions in the order they appear in the source.
   match id with
@@ -27,6 +31,18 @@ public theorem verify : Expected.claim := by
     have same : Captured.body_2 = body := Option.some.inj found
     subst body
     exact Trial.always_safe
-  | _ + 3 => cases found
+  | 3 =>
+    have same : Captured.body_3 = body := Option.some.inj found
+    subst body
+    exact Erase.always_safe
+  | 4 =>
+    have same : Captured.body_4 = body := Option.some.inj found
+    subst body
+    exact Image.always_safe
+  | 5 =>
+    have same : Captured.body_5 = body := Option.some.inj found
+    subst body
+    exact Read.always_safe
+  | _ + 6 => cases found
 
 end Proof

@@ -116,9 +116,10 @@ Start with the [beonux website](https://beonux.com/) for a desktop tour, or read
 | :--- | :--- | :--- |
 | Which of two versions is newer | `version_rank` | Proved |
 | Which system a rollback starts | `is_fallback` | Proved |
-| Whether an update may be installed | None yet | Planned |
+| Whether an image is the one that its maker signed | `is_signed_image` | Proved |
 | Whether a new system has passed its trial | `has_passed_trial` | Proved |
-| Whether a disk may be erased | None yet | Planned |
+| Whether a disk may be erased | `may_erase` | Proved |
+| Whether search may read a file | `may_read` | Proved |
 
 ---
 

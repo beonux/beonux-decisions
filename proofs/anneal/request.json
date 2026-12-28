@@ -16,6 +16,9 @@
       { "module": "VersionRank", "path": "VersionRank.lean", "role": "proof" },
       { "module": "Fallback", "path": "Fallback.lean", "role": "proof" },
       { "module": "Trial", "path": "Trial.lean", "role": "proof" },
+      { "module": "Erase", "path": "Erase.lean", "role": "proof" },
+      { "module": "Image", "path": "Image.lean", "role": "proof" },
+      { "module": "Read", "path": "Read.lean", "role": "proof" },
       { "module": "Proof", "path": "Proof.lean", "role": "proof" }
     ]
   }

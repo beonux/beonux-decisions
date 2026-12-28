@@ -169,7 +169,7 @@ public theorem always_safe :
     match i with
     | 0 => .bool a | 1 => b | 2 => c | 3 => d | 4 => e | _ => f
   refine ⟨env, ?_⟩
-  dsimp only [args, List.map, SymVal.eval, num, count, half]
+  dsimp only [args, List.map, SymVal.eval, count, half]
   rw [symScalar_var_eval (env := env) (id := 1) hb,
     symScalar_var_eval (env := env) (id := 2) hc,
     symScalar_var_eval (env := env) (id := 3) hd,

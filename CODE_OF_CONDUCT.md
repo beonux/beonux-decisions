@@ -17,7 +17,7 @@ Examples of behavior that contributes to a positive environment include:
 - Being respectful of differing opinions, viewpoints, and experiences
 - Giving and gracefully accepting constructive feedback
 - Accepting responsibility and apologizing to those affected by our mistakes
-- Focusing on what is best for the overall beonux community
+- Focusing on what is best for the overall Beonux community
 
 ## Enforcement
 

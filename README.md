@@ -7,7 +7,7 @@
 <h1 align="center">beonux-decisions</h1>
 
 <p align="center">
-  The decisions beonux makes about versions, updates and disks, written in Rust and checked against proofs.
+  The decisions Beonux makes about versions, updates and disks, written in Rust and checked against proofs.
 </p>
 
 <p align="center">
@@ -59,7 +59,7 @@
 
 ## Install
 
-This is a Rust library for the other beonux repositories. It is not on crates.io. Depend on an exact commit:
+This is a Rust library for the other Beonux repositories. It is not on crates.io. Depend on an exact commit:
 
 ```toml
 [dependencies]
@@ -183,7 +183,7 @@ assert!(dev < release && release < next);
 
 This is not the operating system. It is a small library that says yes or no. The desktop image is built in [beonux-core](https://github.com/beonux/beonux-core), and the live USB in [beonux-iso](https://github.com/beonux/beonux-iso).
 
-Do not use it to read version text: it takes numbers that have already been read. It is written for beonux, so other projects are better served by a general version library.
+Do not use it to read version text: it takes numbers that have already been read. It is written for Beonux, so other projects are better served by a general version library.
 
 ---
 
@@ -212,7 +212,7 @@ Report vulnerabilities through the [beonux-decisions security policy](SECURITY.m
 - [The library](src/lib.rs)
 - [What each function must do](proofs/anneal/Spec.lean)
 - [How far to trust the proofs](docs/ASSURANCE.md)
-- [The beonux plan](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
+- [The Beonux plan](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
 
 ---
 
@@ -224,4 +224,4 @@ None before 0.1.0. Pin an exact commit.
 
 ## License
 
-Dual-licensed under [MIT](LICENSES/MIT.txt) or [Apache 2.0](LICENSES/Apache-2.0.txt), at your option. The [beonux icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets separate terms for artwork.
+Dual-licensed under [MIT](LICENSES/MIT.txt) or [Apache 2.0](LICENSES/Apache-2.0.txt), at your option. The [Beonux icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets separate terms for artwork.

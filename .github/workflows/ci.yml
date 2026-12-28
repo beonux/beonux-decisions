@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run repository checks
-        run: make test coverage
+        run: make test coverage bench
 
   anneal:
     name: Anneal (code matches its proofs)

@@ -1,4 +1,4 @@
-.PHONY: check docs test coverage anneal-setup anneal clean
+.PHONY: check docs test bench coverage anneal-setup anneal clean
 
 ANNEAL_VERSION := 0.2.0-alpha.19
 
@@ -13,6 +13,9 @@ docs:
 
 test: check docs
 	@cargo test
+
+bench:
+	@cargo bench --quiet --bench decisions
 
 coverage:
 	@python3 scripts/coverage.py

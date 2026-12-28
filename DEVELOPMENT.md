@@ -4,6 +4,7 @@
 | :--- | :--- | :--- |
 | `make test` | Format, lint, documentation, README and tests | Rust, Python 3 |
 | `make coverage` | Fails when a line of a Python program never runs in a test | Python 3.12 |
+| `make bench` | How long each decision takes | Rust |
 | `make anneal-setup` | Installs the Anneal version this repository uses | x86-64 Linux, about 5 GB of disk |
 | `make anneal` | Checks the compiled code against the proofs | `make anneal-setup` first |
 

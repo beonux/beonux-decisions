@@ -22,6 +22,16 @@ Terms & units: none.
 """
 
 
+class TestBench(unittest.TestCase):
+    """No decision is left out of the benchmark."""
+
+    def test_every_decision_is_timed(self) -> None:
+        """Each public function has a line there."""
+        rules = re.findall(r"^pub fn (\w+)", (ROOT / "src/lib.rs").read_text(), re.M)
+        timed = re.findall(r"^    time\(\"(\w+)\"", (ROOT / "benches/decisions.rs").read_text(), re.M)
+        self.assertEqual(timed, rules)
+
+
 class TestChecks(unittest.TestCase):
     """Each test starts from a copy of the files that the checks read."""
 

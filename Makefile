@@ -1,4 +1,4 @@
-.PHONY: check docs test anneal-setup anneal clean
+.PHONY: check docs test coverage anneal-setup anneal clean
 
 ANNEAL_VERSION := 0.2.0-alpha.19
 
@@ -13,6 +13,9 @@ docs:
 
 test: check docs
 	@cargo test
+
+coverage:
+	@python3 scripts/coverage.py
 
 # x86-64 Linux only. Downloads about 900 MB the first time.
 anneal-setup:

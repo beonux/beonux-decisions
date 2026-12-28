@@ -8,3 +8,4 @@ All notable changes to this project will be documented in this file.
 - Add `has_passed_trial`, which says whether a new system may be kept, with a proof checked by Anneal.
 - Add `is_fallback`, which chooses the system a rollback starts, with a proof checked by Anneal.
 - Follow standards v0.0.27. Diagrams say what they show, in light and dark, and a check keeps them so.
+- Measure every Python script, also the ones that a test starts, and cover each of their lines with a test.

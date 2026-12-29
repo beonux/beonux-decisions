@@ -179,13 +179,31 @@ def guardsFiles (program : Program) : Prop :=
       (answer = true ↔
         policyRead = true ∧ allowed = true ∧ inside = true ∧ leftOut = false)
 
+/-! ## `may_offer` -/
+
+/-- The answer is yes exactly when the candidate is newer than the running
+version, and is not a version that is known to have failed. -/
+def offersOnce (program : Program) : Prop :=
+  ∃ id, Named program "rust-path-v1::may_offer" id ∧
+  ∀ (running candidate : Nat) (failureKnown : Bool) (failed : Nat),
+    running < Nat.pow 2 128 → candidate < Nat.pow 2 128 →
+    failed < Nat.pow 2 128 →
+    ∃ answer : Bool,
+      Returns program id
+        [u128Num running, u128Num candidate, boolVal failureKnown,
+          u128Num failed]
+        (boolVal answer) ∧
+      (answer = true ↔ running < candidate ∧
+        ¬ (failureKnown = true ∧ candidate = failed))
+
 /-! ## The whole crate -/
 
 /-- What Anneal must establish. Nothing is asked of callers. -/
 def specs : Specs :=
   ⟨fun _ _ => True, fun program =>
     keepsOrder program ∧ choosesFallback program ∧ judgesTrial program ∧
-      protectsDisks program ∧ acceptsSignedImage program ∧ guardsFiles program⟩
+      protectsDisks program ∧ acceptsSignedImage program ∧ guardsFiles program ∧
+      offersOnce program⟩
 
 end Spec
 

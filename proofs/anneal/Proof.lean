@@ -6,6 +6,7 @@ public import Expected
 import Erase
 import Fallback
 import Image
+import Offer
 import Read
 import Trial
 import VersionRank
@@ -13,9 +14,10 @@ import VersionRank
 namespace Proof
 
 public theorem verify : Expected.claim := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
     VersionRank.keeps_order, Fallback.chooses_fallback, Trial.judges_trial,
-    Erase.protects_disks, Image.accepts_signed_image, Read.guards_files⟩
+    Erase.protects_disks, Image.accepts_signed_image, Read.guards_files,
+    Offer.offers_once⟩
   intro id body found
   -- Anneal numbers functions in the order they appear in the source.
   match id with
@@ -43,6 +45,10 @@ public theorem verify : Expected.claim := by
     have same : Captured.body_5 = body := Option.some.inj found
     subst body
     exact Read.always_safe
-  | _ + 6 => cases found
+  | 6 =>
+    have same : Captured.body_6 = body := Option.some.inj found
+    subst body
+    exact Offer.always_safe
+  | _ + 7 => cases found
 
 end Proof

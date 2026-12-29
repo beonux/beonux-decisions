@@ -48,6 +48,13 @@ For `may_read`, given four facts about a file and the permissions:
 - the function always returns, without a panic;
 - the answer is yes exactly when the permissions could be read, reading is allowed, the file is inside the chosen folder, and no rule keeps it out.
 
+For `may_offer`, given the ranks of the running version, of an offered one and of one that failed:
+
+- the function always returns, without a panic;
+- the answer is yes exactly when the offered version is newer than the running one, and is not the one known to have failed.
+
+It follows that a failed version is not offered again, and that the version after it is.
+
 The specification finds each function by its name, so a new function cannot take its place unnoticed.
 
 ## What is not covered
@@ -58,9 +65,10 @@ The specification finds each function by its name, so a new function cannot take
 - **What is known about a disk.** The caller asks the system which disks exist and what uses them. A disk whose use it misses is not protected.
 - **Signatures and checksums.** The caller checks the signature and computes the checksum. The proof only compares the results.
 - **Who asks.** A program that does not call these functions is not covered by them. `may_erase` and `is_signed_image` are for the installer, `may_read` for search.
+- **What failed.** The caller remembers which version failed. If that note is lost, the version is offered once more.
 - **The specification itself.** A proof cannot tell you that the specification asks for the right thing. Read `Spec.lean`; it is short on purpose.
 - **The last steps of compilation.** The proof covers the compiler's intermediate form, not the machine code made from it.
 - **Other platforms.** Anneal runs the check on x86-64 Linux.
 - **Anneal.** Version 0.2.0-alpha.19 is an early release. Its [own documentation](https://github.com/google/anneal/blob/main/docs/alpha.md) says it is not yet a trustworthy oracle for program correctness.
 
-That is why `tests/` also compares each function with a plain version of the same rule: `version_rank` at the edges of the 32-bit range, `is_fallback` on every combination of four versions, `has_passed_trial` and `may_erase` on both sides of each limit, `is_signed_image` with each of the 256 bits changed, and `may_read` on all 16 cases.
+That is why `tests/` also compares each function with a plain version of the same rule: `version_rank` at the edges of the 32-bit range, `is_fallback` on every combination of four versions, `has_passed_trial` and `may_erase` on both sides of each limit, `is_signed_image` with each of the 256 bits changed, `may_read` on all 16 cases, and `may_offer` on the smallest and largest ranks.

@@ -129,6 +129,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Whether a new system has passed its trial | `has_passed_trial` | Proved |
 | Whether a disk may be erased | `may_erase` | Proved |
 | Whether search may read a file | `may_read` | Proved |
+| Whether a version is offered after one has failed | `may_offer` | Proved |
 
 ---
 

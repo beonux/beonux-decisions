@@ -167,3 +167,26 @@ pub fn is_signed_image(
 pub fn may_read(policy_read: bool, allowed: bool, inside: bool, left_out: bool) -> bool {
     policy_read & allowed & inside & !left_out
 }
+
+/// Whether a person is offered a version that can be downloaded.
+///
+/// Give the ranks of the running version, of the offered one and of the one
+/// that failed its trial on this computer (see [`version_rank`]).
+/// `failure_known` says whether one has failed; if not, `failed` can be any
+/// number.
+///
+/// The answer is yes for a version newer than the running one, unless it is
+/// the one that failed. So a version that did not start well is not offered
+/// again, and the version that repairs it is.
+///
+/// ```
+/// use beonux_decisions::{may_offer, version_rank};
+///
+/// let release = |patch| version_rank(0, 0, patch, u32::MAX);
+/// assert!(may_offer(release(1), release(2), false, 0));
+/// assert!(!may_offer(release(1), release(2), true, release(2)));
+/// assert!(may_offer(release(1), release(3), true, release(2)));
+/// ```
+pub fn may_offer(running: u128, candidate: u128, failure_known: bool, failed: u128) -> bool {
+    (running < candidate) & !(failure_known & (candidate == failed))
+}

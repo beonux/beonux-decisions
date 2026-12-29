@@ -39,4 +39,7 @@ fn main() {
     time("may_read", || {
         rules::may_read(any(true), any(true), any(true), any(false))
     });
+    time("may_offer", || {
+        rules::may_offer(any(5), any(9), any(true), any(9))
+    });
 }

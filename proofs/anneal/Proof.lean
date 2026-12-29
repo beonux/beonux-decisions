@@ -14,7 +14,7 @@ import VersionRank
 namespace Proof
 
 public theorem verify : Expected.claim := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, ?_,
     VersionRank.keeps_order, Fallback.chooses_fallback, Trial.judges_trial,
     Erase.protects_disks, Image.accepts_signed_image, Read.guards_files,
     Offer.offers_once⟩

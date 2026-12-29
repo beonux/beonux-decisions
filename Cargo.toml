@@ -8,4 +8,8 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/beonux/beonux-decisions"
 publish = false
 
+[[bench]]
+name = "decisions"
+harness = false
+
 [dependencies]

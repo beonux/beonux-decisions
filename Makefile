@@ -1,10 +1,11 @@
-.PHONY: check docs test coverage anneal-setup anneal clean
+.PHONY: check docs test bench coverage anneal-setup anneal clean
 
 ANNEAL_VERSION := 0.2.0-alpha.19
 
 check:
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
+	@python3 scripts/check-name.py
 	@cargo fmt --check
 	@cargo clippy --all-targets -- -D warnings
 
@@ -13,6 +14,9 @@ docs:
 
 test: check docs
 	@cargo test
+
+bench:
+	@cargo bench --quiet --bench decisions
 
 coverage:
 	@python3 scripts/coverage.py

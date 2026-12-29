@@ -96,3 +96,74 @@ pub fn has_passed_trial(
     let login_fine = login_running & (login_seconds >= 10);
     services_fine & login_fine
 }
+
+/// Whether the installer may erase a disk.
+///
+/// Everything on the disk is lost, so when in doubt the answer is no. Pass
+/// `in_use` as true when it is not known.
+///
+/// The answer is yes for a whole disk, not a part of one, that can be written,
+/// that nothing uses, and that has at least the `needed` bytes. A disk is in
+/// use when any part of it is mounted, also through an encrypted volume.
+///
+/// ```
+/// use beonux_decisions::may_erase;
+///
+/// let (big, small, needed) = (64_000_000_000, 8_000_000_000, 32_212_254_720);
+/// assert!(may_erase(true, false, false, big, needed));
+/// assert!(!may_erase(true, false, true, big, needed));
+/// assert!(!may_erase(true, false, false, small, needed));
+/// ```
+pub fn may_erase(whole: bool, read_only: bool, in_use: bool, bytes: u64, needed: u64) -> bool {
+    whole & !read_only & !in_use & (bytes >= needed)
+}
+
+/// Whether an image is the one that its maker signed.
+///
+/// `signature_good` says whether the signature of the list was checked and is
+/// from a key we trust, and `entries` how many images of the list fit this
+/// computer. `listed` and `found` are SHA-256 checksums, each as its first and
+/// last 128 bits: the one in the list, and the one of the file itself.
+///
+/// The answer is yes when the signature is good, exactly one image fits, and
+/// both checksums are the same in all 256 bits.
+///
+/// ```
+/// use beonux_decisions::is_signed_image;
+///
+/// assert!(is_signed_image(true, 1, 7, 9, 7, 9));
+/// assert!(!is_signed_image(true, 1, 7, 9, 7, 8));
+/// assert!(!is_signed_image(true, 2, 7, 9, 7, 9));
+/// ```
+pub fn is_signed_image(
+    signature_good: bool,
+    entries: u32,
+    listed_first: u128,
+    listed_last: u128,
+    found_first: u128,
+    found_last: u128,
+) -> bool {
+    signature_good & (entries == 1) & (listed_first == found_first) & (listed_last == found_last)
+}
+
+/// Whether search may read a file.
+///
+/// `policy_read` says whether the file with the permissions could be read
+/// whole, and `allowed` whether a person switched the reading of files on.
+/// `inside` says whether the file lies in the folder they chose, after every
+/// link was followed, and `left_out` whether a rule keeps it out.
+///
+/// The answer is yes only when the permissions are known, reading is allowed,
+/// the file is inside, and nothing keeps it out. So a damaged file of
+/// permissions stops search.
+///
+/// ```
+/// use beonux_decisions::may_read;
+///
+/// assert!(may_read(true, true, true, false));
+/// assert!(!may_read(false, true, true, false));
+/// assert!(!may_read(true, true, true, true));
+/// ```
+pub fn may_read(policy_read: bool, allowed: bool, inside: bool, left_out: bool) -> bool {
+    policy_read & allowed & inside & !left_out
+}

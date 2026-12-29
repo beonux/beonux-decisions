@@ -6,6 +6,7 @@ check:
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
+	@python3 scripts/check_names.py
 	@cargo fmt --check
 	@cargo clippy --all-targets -- -D warnings
 

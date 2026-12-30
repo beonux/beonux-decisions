@@ -27,7 +27,7 @@ coverage:
 
 # Random numbers for every decision. Needs cargo-fuzz and nightly Rust. `make test` replays what was found.
 fuzz:
-	@cargo +nightly fuzz run rules -- -max_total_time=20 -max_len=1500
+	@cargo +nightly fuzz run -a rules -- -max_total_time=20 -max_len=1500
 
 # x86-64 Linux only. Downloads about 900 MB the first time.
 anneal-setup:

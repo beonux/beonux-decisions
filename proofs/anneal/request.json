@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "compilation": {
+    "source_root": "../../src",
+    "crate_root": "lib.rs",
+    "crate_name": "beonux_decisions",
+    "edition": "2021",
+    "source_files": ["lib.rs"]
+  },
+  "scope": { "kind": "crate" },
+  "proof": {
+    "source_root": ".",
+    "sources": [
+      { "module": "Spec", "path": "Spec.lean", "role": "specification" },
+      { "module": "Common", "path": "Common.lean", "role": "proof" },
+      { "module": "VersionRank", "path": "VersionRank.lean", "role": "proof" },
+      { "module": "Fallback", "path": "Fallback.lean", "role": "proof" },
+      { "module": "Trial", "path": "Trial.lean", "role": "proof" },
+      { "module": "Erase", "path": "Erase.lean", "role": "proof" },
+      { "module": "Image", "path": "Image.lean", "role": "proof" },
+      { "module": "Read", "path": "Read.lean", "role": "proof" },
+      { "module": "Offer", "path": "Offer.lean", "role": "proof" },
+      { "module": "Proof", "path": "Proof.lean", "role": "proof" }
+    ]
+  }
+}

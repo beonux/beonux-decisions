@@ -1,5 +1,8 @@
 //! When a new system may be kept, and when it must not be.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_decisions::has_passed_trial;
 
 #[test]

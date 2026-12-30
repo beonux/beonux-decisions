@@ -1,4 +1,4 @@
-.PHONY: check docs test bench coverage anneal-setup anneal clean
+.PHONY: check docs test bench coverage fuzz anneal-setup anneal clean
 
 ANNEAL_VERSION := 0.2.0-alpha.19
 
@@ -8,7 +8,9 @@ check:
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
 	@cargo fmt --check
+	@cargo fmt --manifest-path fuzz/Cargo.toml -- --check
 	@cargo clippy --all-targets -- -D warnings
+	@cargo clippy --manifest-path fuzz/Cargo.toml --locked -- -D warnings
 
 docs:
 	@RUSTDOCFLAGS="-D warnings -D missing-docs" cargo doc --no-deps
@@ -21,6 +23,11 @@ bench:
 
 coverage:
 	@python3 scripts/coverage.py
+	@python3 scripts/coverage_rust.py beonux-decisions
+
+# Random numbers for every decision. Needs cargo-fuzz and nightly Rust. `make test` replays what was found.
+fuzz:
+	@cargo +nightly fuzz run rules -- -max_total_time=20 -max_len=1500
 
 # x86-64 Linux only. Downloads about 900 MB the first time.
 anneal-setup:

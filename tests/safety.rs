@@ -1,5 +1,8 @@
 //! When a disk may be erased, an image installed and a file read, and when not.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_decisions::{is_signed_image, may_erase, may_read};
 
 #[test]

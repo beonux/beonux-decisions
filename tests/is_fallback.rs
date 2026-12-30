@@ -1,5 +1,8 @@
 //! Which copy a rollback starts, and where that differs from beonux-upgrade today.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_decisions::{is_fallback, version_rank};
 
 type Copy = (u128, bool);

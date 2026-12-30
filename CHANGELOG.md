@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - Unreleased
 
+- Compare each decision with a second, slower way to reach it, on random numbers. ClusterFuzzLite does it for every pull request and each night, and `make test` replays the inputs that were kept.
+- Fail when a region of the Rust code never runs in a test. All 39 do.
 - The crate says what crates.io shows: its page, its words and its place. Nothing is published yet.
 - Add `version_rank`, which puts versions in order, with a proof checked by Anneal.
 - Add `has_passed_trial`, which says whether a new system may be kept, with a proof checked by Anneal.

@@ -12,7 +12,7 @@ readme = "README.md"
 keywords = ["versions", "updates", "partitions", "lean", "no-std"]
 categories = ["algorithms", "os"]
 # What a person who uses the crate needs. The proofs and scripts stay in the repository.
-include = ["/src", "/tests", "/benches", "/README.md", "/CHANGELOG.md", "/LICENSE", "/LICENSES"]
+include = ["/src", "/tests", "/fuzz/checks", "/fuzz/corpus", "/benches", "/README.md", "/CHANGELOG.md", "/LICENSE", "/LICENSES"]
 publish = false
 
 [[bench]]

@@ -1,5 +1,8 @@
 //! The answers `compare_versions` in beonux-upgrade gives today, kept by `version_rank`.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_decisions::version_rank;
 use std::cmp::Ordering::{self, Equal, Greater, Less};
 

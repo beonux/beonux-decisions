@@ -4,6 +4,7 @@
 //! has a specification in `proofs/anneal/Spec.lean`, and Anneal checks the
 //! compiled function against it. See `docs/ASSURANCE.md` for what that covers.
 
+#![warn(missing_docs)]
 #![no_std]
 #![forbid(unsafe_code)]
 

@@ -1,5 +1,8 @@
 //! How long each decision takes. `make bench` prints it.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_decisions as rules;
 use std::hint::black_box as any;
 use std::time::Instant;

@@ -1,5 +1,8 @@
 //! Which version a person is offered after one has failed.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use beonux_decisions::{may_offer, version_rank};
 
 #[test]

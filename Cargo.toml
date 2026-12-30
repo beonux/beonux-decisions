@@ -6,6 +6,13 @@ rust-version = "1.85"
 description = "The decisions beonux makes about versions, updates and disks, checked against Lean proofs"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/beonux/beonux-decisions"
+homepage = "https://beonux.com"
+documentation = "https://docs.rs/beonux-decisions"
+readme = "README.md"
+keywords = ["versions", "updates", "partitions", "lean", "no-std"]
+categories = ["algorithms", "os"]
+# What a person who uses the crate needs. The proofs and scripts stay in the repository.
+include = ["/src", "/tests", "/benches", "/README.md", "/CHANGELOG.md", "/LICENSE", "/LICENSES"]
 publish = false
 
 [[bench]]

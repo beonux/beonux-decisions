@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+cff-version: 1.2.0
+title: beonux-decisions
+message: >-
+  If you refer to beonux-decisions in research or writing, please cite it
+  with these details.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/beonux/beonux-decisions
+url: https://github.com/beonux/beonux-decisions
+abstract: >-
+  The decisions Beonux makes about versions, updates and disks, written in
+  Rust and checked against proofs.
+keywords:
+  - rust
+  - formal-verification
+  - lean4
+  - no-std
+  - beonux
+license:
+  - MIT
+  - Apache-2.0
+version: 0.0.1

@@ -7,6 +7,7 @@ check:
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
+	@python3 scripts/check_unsafe.py
 	@cargo fmt --check
 	@cargo fmt --manifest-path fuzz/Cargo.toml -- --check
 	@cargo clippy --all-targets -- -D warnings

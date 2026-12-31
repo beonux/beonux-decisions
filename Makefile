@@ -1,6 +1,10 @@
-.PHONY: check docs test bench coverage fuzz anneal-setup anneal clean
+.PHONY: complexity check docs test bench coverage fuzz anneal-setup anneal clean
 
 ANNEAL_VERSION := 0.2.0-alpha.19
+
+# How hard each function is to read. Needs rust-code-analysis-cli 0.0.25.
+complexity:
+	@python3 -I scripts/complexity_check.py
 
 check:
 	@python3 scripts/check-diagrams.py

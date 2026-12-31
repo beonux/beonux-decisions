@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - Unreleased
 
+- A check for functions that are hard to read (`make complexity`), of every Rust and Python file. The one that is over a limit may not get worse.
 - Compare each decision with a second, slower way to reach it, on random numbers. ClusterFuzzLite does it for every pull request and each night, and `make test` replays the inputs that were kept.
 - Fail when a region of the Rust code never runs in a test. All 39 do.
 - The crate says what crates.io shows: its page, its words and its place. Nothing is published yet.

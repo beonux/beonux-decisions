@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// Everything that `make test`, `make coverage` and `make complexity` need. See DEVELOPMENT.md.
+{
+  "name": "beonux-decisions",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu"
+}

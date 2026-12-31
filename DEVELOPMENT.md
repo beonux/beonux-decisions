@@ -6,10 +6,20 @@
 | `make coverage` | Fails when a line of a Python program, or a region of the Rust code, never runs in a test | Python 3.12, the llvm-tools of Rust |
 | `make complexity` | Fails when a function is harder to read than the limits allow | rust-code-analysis-cli 0.0.25 |
 | `make fuzz` | Compares each decision with a slower way to reach it, on random numbers | cargo-fuzz, nightly Rust |
+| `make release` | Rehearses a release: the files twice, compared, and the source tested by itself. Sends nothing | Rust, Python 3, Git |
 | `make bench` | How long each decision takes | Rust |
 | `make anneal-setup` | Installs the Anneal version this repository uses | x86-64 Linux, about 5 GB of disk |
 | `make anneal` | Checks the compiled code against the proofs | `make anneal-setup` first |
 
 On a Mac, let CI run `make anneal`. A container does not help on Apple silicon: Anneal refuses to run under Rosetta.
+
+An editor that knows containers opens `.devcontainer`, which has what `make test`, `make coverage`, `make complexity` and `make release` need. CI builds it and runs `make test` in it.
+
+## A release
+
+1. `feat/v<next>` holds everything for the release. All checks of its commit have passed.
+2. The changelog has two to four highlights below the version. `make release` shows the text that will stand beside the files.
+3. The owner signs the tag and pushes it. `release.yml` checks the signature, makes the files and a draft on GitHub.
+4. The owner reads the draft and publishes it. Nothing goes to crates.io: [the decision](docs/adr/0003-by-commit-and-not-from-a-registry.md).
 
 See [docs/ASSURANCE.md](docs/ASSURANCE.md) for how to read the result, and `AGENTS.md` for repository rules.

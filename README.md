@@ -116,6 +116,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-clock](https://github.com/beonux/beonux-clock) | Clock: world times, alarms, a stopwatch and timers. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
 | [beonux-passkey](https://github.com/beonux/beonux-passkey) | Passkeys kept on the computer. In preparation. | System |
+| [beonux-inventory](https://github.com/beonux/beonux-inventory) | Search everything that Beonux is made of. | System |
 | [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
 | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
 | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
@@ -222,6 +223,10 @@ Report vulnerabilities through the [beonux-decisions security policy](SECURITY.m
 - [The library](src/lib.rs)
 - [What each function must do](proofs/anneal/Spec.lean)
 - [How far to trust the proofs](docs/ASSURANCE.md)
+- [How it is built](docs/ARCHITECTURE.md), and [why it is so](docs/adr/README.md)
+- [What it takes from others](docs/DEPENDENCIES.md)
+- [For packagers](docs/PACKAGING.md)
+- [Check who signed it](docs/VERIFYING.md)
 - [The Beonux plan](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
 
 ---

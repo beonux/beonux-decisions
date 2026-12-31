@@ -1,4 +1,4 @@
-.PHONY: complexity check docs test bench coverage fuzz anneal-setup anneal clean
+.PHONY: complexity check docs test release bench coverage fuzz anneal-setup anneal clean
 
 ANNEAL_VERSION := 0.2.0-alpha.19
 
@@ -13,6 +13,8 @@ check:
 	@python3 scripts/check_names.py
 	@python3 -I scripts/check_links.py
 	@python3 -I scripts/check_versions.py
+	@python3 -I scripts/check_inventory.py
+	@bash -n scripts/release.sh scripts/try_release.sh
 	@python3 scripts/check_unsafe.py
 	@cargo fmt --check
 	@cargo fmt --manifest-path fuzz/Cargo.toml -- --check
@@ -24,6 +26,10 @@ docs:
 
 test: check docs
 	@cargo test
+
+# Everything a release does, up to the last step. It sends nothing. Needs sha256sum.
+release:
+	@scripts/try_release.sh
 
 bench:
 	@cargo bench --quiet --bench decisions

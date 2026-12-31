@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - Unreleased
 
+### Highlights
+
+* **Proved where a mistake would hurt**: which disk may be erased and which system starts are small functions, and their compiled code is checked against proofs.
+* **In doubt, no**: every decision refuses when a fact is missing.
+* **Nothing from outside**: the library takes no other crate, not even the standard library of Rust.
+
+### Changes
+
+- `make release` rehearses a release: it makes the files twice, compares them, and tests the source by itself. A signed tag makes a draft, and the owner publishes it.
+- `KEYS.asc` has the owner's keys, and `docs/VERIFYING.md` says how to check a commit, a tag and a file with them.
+- `docs/DEPENDENCIES.md` gives the reason for each tool from elsewhere, and `make check` fails when one has none.
+- Four decision records in `docs/adr/`, a page for packagers, and a container that has everything `make test` needs. CI builds the container and uses it.
+- A security report gets an answer within 14 days.
 - A check for functions that are hard to read (`make complexity`), of every Rust and Python file. The one that is over a limit may not get worse.
 - Compare each decision with a second, slower way to reach it, on random numbers. ClusterFuzzLite does it for every pull request and each night, and `make test` replays the inputs that were kept.
 - Fail when a region of the Rust code never runs in a test. All 39 do.

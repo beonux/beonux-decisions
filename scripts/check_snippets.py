@@ -55,16 +55,20 @@ def asked(rest: list[str]) -> list[str]:
     return [word for word in (word.partition("=")[0] for word in own) if WORD.fullmatch(word)]
 
 
+def called(line: str) -> tuple[str, list[str]]:
+    """The program of a command, and the words after it."""
+    words = shlex.split(line, comments=True)
+    name, *rest = words[words[:1] == ["sudo"] :] or [""]
+    name = name.rpartition("/")[2]
+    return name, [word for word in rest if "=" not in word] if name == "make" else rest
+
+
 def fault(line: str, programs: dict[str, set[str]]) -> str:
     """What is wrong with one command, or nothing."""
     try:
-        words = shlex.split(line, comments=True)
+        name, rest = called(line)
     except ValueError:
         return "is not a whole command"
-    name, *rest = words[words[:1] == ["sudo"] :] or [""]
-    name = name.rpartition("/")[2]
-    if name == "make":
-        rest = [word for word in rest if "=" not in word]
     knows = programs.get(name)
     if knows is None:
         return ""

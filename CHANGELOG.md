@@ -31,6 +31,7 @@ All notable changes to this project will be documented in this file.
 - Add `is_fallback`, which chooses the system a rollback starts, with a proof checked by Anneal.
 - Add `may_erase`, `is_signed_image` and `may_read`, which say whether a disk may be erased, whether an image is the signed one, and whether search may read a file, each with a proof checked by Anneal.
 - Add `may_offer`, which keeps a version that failed its trial from being offered again, with a proof checked by Anneal.
-- Follow standards v0.0.27. Diagrams say what they show, in light and dark, and a check keeps them so.
+- Every push looks for crates with a known fault, for files without a licence, and for scripts that are not laid out as ruff does.
+- Follow standards v0.0.36. Diagrams say what they show, in light and dark, and a check keeps them so.
 - Time every decision with `make bench`.
 - Measure every Python script, also the ones that a test starts, and cover each of their lines with a test.

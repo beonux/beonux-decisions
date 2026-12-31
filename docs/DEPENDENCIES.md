@@ -14,9 +14,10 @@
 | `gcr.io/oss-fuzz-base/base-builder-rust` | by digest | Builds the fuzz target for ClusterFuzzLite |
 | `google/clusterfuzzlite` | by commit | Runs the fuzz target on each pull request and each night |
 | `rust-code-analysis-cli` | 0.0.25 | Measures how hard a function is to read |
+| `cargo-deny` | 0.20.2 | Refuses a crate with a known fault or another licence |
 | `ubuntu` | 26.04, by digest | The development container |
 
-Anneal 0.2.0-alpha.19 checks the compiled code against the proofs. `make anneal-setup` installs it. `ruff`, in `.github/ruff.txt` with its checksum, checks our Python in CI. GNU Make, Python 3 and the LLVM tools of Rust come with the system or with Rust.
+Anneal 0.2.0-alpha.19 checks the compiled code against the proofs. `make anneal-setup` installs it. `ruff`, in `.github/ruff.txt` with its checksum, checks our Python in CI. `reuse` 6.3.0, with `chardet` 7.8.0, checks that every file names its licence. Both run on GitHub only. GNU Make, Python 3 and the LLVM tools of Rust come with the system or with Rust.
 
 ## For CI and releases
 
@@ -32,4 +33,4 @@ Anneal 0.2.0-alpha.19 checks the compiled code against the proofs. `make anneal-
 
 ## Known faults in these
 
-The library takes nothing, so no fault of another crate can reach it. `fuzz/Cargo.lock` holds the only crates of others, and Dependabot reports a known fault in one of them. No second program looks for them.
+The library takes nothing, so no fault of another crate can reach it. `fuzz/Cargo.lock` holds the only crates of others, and Dependabot reports a known fault in one of them. `cargo deny check` looks for them too, on every push.

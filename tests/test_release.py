@@ -94,22 +94,29 @@ class TestInventory(unittest.TestCase):
 
     def test_each_kind_of_dependency_is_found(self) -> None:
         """Crates of others, actions, programs and images; not our own crates, and no option."""
-        used = self.check["used_by"]({
-            "Cargo.toml": '[dependencies]\ngtk = { package = "gtk4" }\nours = { path = "x" }\n'
-                          '[target.x.dev-dependencies]\nlibc = "1"\n',
-            ".github/workflows/ci.yml": "- uses: actions/checkout@1\n- run: cargo install --locked one --version =1\n"
-                                        "- run: docker run debian:trixie@sha256:0\n",
-            ".devcontainer/Dockerfile": "FROM ubuntu:26.04@sha256:0\nRUN cargo install --git https://a.b/c two \\\n  --rev abc\n",
-            "other.yml": "uses: nobody/nothing@1",
-        })
+        used = self.check["used_by"](
+            {
+                "Cargo.toml": '[dependencies]\ngtk = { package = "gtk4" }\nours = { path = "x" }\n'
+                '[target.x.dev-dependencies]\nlibc = "1"\n',
+                ".github/workflows/ci.yml": "- uses: actions/checkout@1\n- run: cargo install --locked one --version =1\n"
+                "- run: docker run debian:trixie@sha256:0\n",
+                ".devcontainer/Dockerfile": "FROM ubuntu:26.04@sha256:0\nRUN cargo install --git https://a.b/c two \\\n  --rev abc\n",
+                "other.yml": "uses: nobody/nothing@1",
+            }
+        )
         self.assertEqual(used, {"gtk4", "libc", "actions/checkout", "one", "debian", "ubuntu", "two"})
 
     def test_each_difference_with_the_page_is_named(self) -> None:
         """One without a line, one that is gone and one without a reason."""
         page = "| `a` | 1 | It draws the window |\n| `b` | 1 | needed |\n"
-        self.assertEqual(self.check["faults_in"](page, {"a", "c"}), [
-            "c has no line in docs/DEPENDENCIES.md", "b is in docs/DEPENDENCIES.md, and nothing uses it", "b has no reason",
-        ])
+        self.assertEqual(
+            self.check["faults_in"](page, {"a", "c"}),
+            [
+                "c has no line in docs/DEPENDENCIES.md",
+                "b is in docs/DEPENDENCIES.md, and nothing uses it",
+                "b has no reason",
+            ],
+        )
 
     def test_the_page_of_dependencies_names_every_one(self) -> None:
         """The check passes when it is started by itself."""

@@ -43,9 +43,16 @@ class NotesTests(unittest.TestCase):
     def test_a_release_has_every_part_in_order(self) -> None:
         """Highlights, what GitHub counts, checksums and the link, without the comment of GitHub."""
         text = self.notes(TOP.format("0.0.2") + TWO, SAID)
-        parts = ["## Highlights ⭐️", "* **Fast**: it", "## What's Changed", "* One by @a", "## Checksums",
-                 "SHA-256 of every asset attached to this release:", "```text\nabc  a.tar.gz\n```",
-                 "**Full Changelog**: https://a.example/c\n"]
+        parts = [
+            "## Highlights ⭐️",
+            "* **Fast**: it",
+            "## What's Changed",
+            "* One by @a",
+            "## Checksums",
+            "SHA-256 of every asset attached to this release:",
+            "```text\nabc  a.tar.gz\n```",
+            "**Full Changelog**: https://a.example/c\n",
+        ]
         self.assertEqual(sorted(map(text.index, parts)), [text.index(part) for part in parts])
         self.assertNotIn("<!--", text)
         self.assertNotIn("- One.", text)

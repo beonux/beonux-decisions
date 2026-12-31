@@ -1,4 +1,5 @@
 """scripts/check_names.py: the names of functions and tests follow section 18 of the standards."""
+
 import contextlib
 import importlib.util
 import io
@@ -18,8 +19,7 @@ SPEC.loader.exec_module(check_names)
 
 WRONG = {
     "a.py": "def get_width(): ...\ndef Height(): ...\ndef handle(): ...\ndef load_cfg(): ...\ndef test_it(): ...\n",
-    "b.rs": "impl Drop for A {\n    fn x() {}\n}\n#[test]\nfn it_should_be_so() {}\n"
-    "#[test]\nfn a_test_that_is_here() {}\n",
+    "b.rs": "impl Drop for A {\n    fn x() {}\n}\n#[test]\nfn it_should_be_so() {}\n#[test]\nfn a_test_that_is_here() {}\n",
     "c.mjs": "const cut = (a) => a;\ntest('a test that is here', f)\n",
     "d.rs": "#[test]\nfn a_test_that_is_here() {}\n",
     "tool": "#!/bin/sh\nx() {\n",

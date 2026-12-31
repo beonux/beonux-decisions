@@ -31,9 +31,17 @@ class TestForm(unittest.TestCase):
     def test_each_fault_of_form_is_named_with_its_line(self):
         """One page with everything that can be wrong."""
         page = "# One\n### Three\n# Again\n![](a.svg)\n<img src='b'>\n\n| a | b |\n|---|---|\n| 1 |\n\n```\ncode\n```\n"
-        self.assertEqual(form.faults("a.md", page), [
-            (2, "a heading of level 3 after one of level 1"), (3, "a second title"), (4, "a picture without words for it"),
-            (5, "a picture without words for it"), (9, "1 cells in a table of 2"), (11, "a block of code without its language")])
+        self.assertEqual(
+            form.faults("a.md", page),
+            [
+                (2, "a heading of level 3 after one of level 1"),
+                (3, "a second title"),
+                (4, "a picture without words for it"),
+                (5, "a picture without words for it"),
+                (9, "1 cells in a table of 2"),
+                (11, "a block of code without its language"),
+            ],
+        )
 
     def test_only_github_may_give_a_page_its_title(self):
         """A template begins with a heading of the second level."""
@@ -49,7 +57,11 @@ class TestForm(unittest.TestCase):
             said = subprocess.CompletedProcess([], 0, stdout="good.md\0bad.md\0")
             for words, code, last in (([], 1, "form: 2 pages, 1 faults"), (["--except", "bad.md"], 0, "form: 1 pages, 0 faults")):
                 out = io.StringIO()
-                with mock.patch.object(subprocess, "run", return_value=said), mock.patch.object(sys, "argv", ["x", *words]), contextlib.redirect_stdout(out):
+                with (
+                    mock.patch.object(subprocess, "run", return_value=said),
+                    mock.patch.object(sys, "argv", ["x", *words]),
+                    contextlib.redirect_stdout(out),
+                ):
                     self.assertEqual(form.main(), code)
                 self.assertEqual(out.getvalue().splitlines()[-1], last)
 

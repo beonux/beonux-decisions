@@ -64,9 +64,7 @@ def file_faults(path: Path, folder: Path, named: set[Path]) -> list[str]:
 
 def rust_files(folder: Path) -> list[Path]:
     """Every Rust file that git knows and that is still there."""
-    listed = subprocess.run(
-        ["git", "ls-files", "-z", "*.rs"], check=True, stdout=subprocess.PIPE
-    )
+    listed = subprocess.run(["git", "ls-files", "-z", "*.rs"], check=True, stdout=subprocess.PIPE)
     files = [folder / name for name in listed.stdout.decode().split("\0") if name]
     return [path for path in files if path.exists()]
 
@@ -80,9 +78,7 @@ def main(names: list[str]) -> int:
         faults += root_faults(package, folder, named)
     for path in rust_files(folder):
         faults += file_faults(path, folder, named)
-    print(
-        "\n".join(sorted(faults)) or f"unsafe code: {len(named)} named files, no other"
-    )
+    print("\n".join(sorted(faults)) or f"unsafe code: {len(named)} named files, no other")
     return 1 if faults else 0
 
 

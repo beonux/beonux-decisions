@@ -34,12 +34,20 @@ def notes(name: str, version: str, generated: str | None, folder: Path = Path())
     changed = re.sub(r"<!--.*?-->", "", changed, flags=re.S).strip()
     first = highlights((folder / "CHANGELOG.md").read_text(encoding="utf-8"), version, generated is None)
     sums = (folder / os.environ.get("DIST", "dist") / "SHA256SUMS").read_text(encoding="utf-8").strip()
-    return "\n\n".join([
-        "## Highlights ⭐️", "\n".join(first),
-        changed or "## What's Changed\n\nGitHub fills this in for a signed tag.",
-        "## Checksums", "SHA-256 of every asset attached to this release:", f"```text\n{sums}\n```",
-        f"**Full Changelog**{link.rstrip()}" if link else f"**Full Changelog**: a trial of {name} {version}",
-    ]) + "\n"
+    return (
+        "\n\n".join(
+            [
+                "## Highlights ⭐️",
+                "\n".join(first),
+                changed or "## What's Changed\n\nGitHub fills this in for a signed tag.",
+                "## Checksums",
+                "SHA-256 of every asset attached to this release:",
+                f"```text\n{sums}\n```",
+                f"**Full Changelog**{link.rstrip()}" if link else f"**Full Changelog**: a trial of {name} {version}",
+            ]
+        )
+        + "\n"
+    )
 
 
 if __name__ == "__main__":

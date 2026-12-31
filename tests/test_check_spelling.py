@@ -47,7 +47,10 @@ class SpellingTests(unittest.TestCase):
                 Path(page).parent.mkdir(exist_ok=True)
                 Path(page).write_text(text, encoding="utf-8")
             subprocess.run("git init -q && git add -A", shell=True, check=True)
-            for words, status, said in (([], 1, "old/b.md:1: Wich: write which\nspelling: 2 pages, 1 faults\n"), (["--except", "old"], 0, "spelling: 1 pages, 0 faults\n")):
+            for words, status, said in (
+                ([], 1, "old/b.md:1: Wich: write which\nspelling: 2 pages, 1 faults\n"),
+                (["--except", "old"], 0, "spelling: 1 pages, 0 faults\n"),
+            ):
                 out = io.StringIO()
                 with self.subTest(words=words), mock.patch("sys.argv", ["x", *words]), contextlib.redirect_stdout(out):
                     with self.assertRaises(SystemExit) as end:

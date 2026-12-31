@@ -21,6 +21,8 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # Each series is named after a band; every title carries it. The rule is in AGENTS.md of beonux-core.
+  SERIES: Prodigy
 
 jobs:
   gate:
@@ -117,4 +119,4 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f "tag_name=$GITHUB_REF_NAME" --jq .body > "$RUNNER_TEMP/changes.md"
           scripts/release.sh beonux-decisions notes "$RUNNER_TEMP/changes.md" > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
-            --title "beonux-decisions ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md" dist/*
+            --title "beonux-decisions ${GITHUB_REF_NAME#v} ($SERIES)" --notes-file "$RUNNER_TEMP/notes.md" dist/*

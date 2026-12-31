@@ -46,7 +46,7 @@ class TestReleaseFiles(unittest.TestCase):
         said = self.make("sums")
         self.assertEqual(said.returncode, 0, said.stderr)
         named = [line.split()[1] for line in (self.dist / "SHA256SUMS").read_text(encoding="utf-8").splitlines()]
-        self.assertEqual(named, [f"{NAME}-0.0.1.spdx.json", f"{NAME}-0.0.1.tar.gz"])
+        self.assertEqual(named, [f"{NAME}-0.0.1.cdx.json", f"{NAME}-0.0.1.spdx.json", f"{NAME}-0.0.1.tar.gz"])
 
     def test_the_notes_carry_the_highlights_of_the_changelog(self) -> None:
         """They stand beside the checksums. A part that is not there is an error."""

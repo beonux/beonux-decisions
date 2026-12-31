@@ -12,6 +12,7 @@ This page is for those who want to look at it, or build it alone. Nothing is rel
 | :--- | :--- |
 | `beonux-decisions-VERSION.tar.gz` | The source with its proofs, as Git has it at the tag |
 | `beonux-decisions-VERSION.spdx.json` | The list of parts. The library is the only one |
+| `beonux-decisions-VERSION.cdx.json` | The same list in the second usual form, CycloneDX, for programs that read only that one |
 | `SHA256SUMS` | The checksums of the files above |
 
 [Check who signed it](VERIFYING.md) says how to compare the files with the tag and the signature.

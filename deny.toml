@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: MIT OR Apache-2.0
-# What may be in the lockfiles: `cargo deny check` stops on anything else.
+# What may be in Cargo.lock: `cargo deny check` stops on anything else. Of fuzz/Cargo.lock only the
+# known faults and the sources are checked: the fuzzer is approved and has a licence of its own.
 
 [advisories]
 # A crate with a known fault, or one that was withdrawn, stops the build.

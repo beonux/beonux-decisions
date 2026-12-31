@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- `make check` refuses a page that shows a command which the Makefile does not know.
 - A page shows how to use each decision, and the tests run every example of it and of the README.
 - `make check` looks at the form and the spelling of the pages.
 - No function is over a limit any more.

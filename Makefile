@@ -12,6 +12,7 @@ check:
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
 	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_snippets.py
 	@python3 -I scripts/check_form.py
 	@python3 -I scripts/check_spelling.py
 	@python3 -I scripts/check_versions.py

@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="The beonux shell on niri. Open the launcher and control centre, then switch from Dusk to Porcelain." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="The Beonux desktop: the launcher and the control centre open, then the look changes from dark to light." width="100%" />
 </p>
 
 ---
@@ -71,17 +71,22 @@ beonux-decisions = { git = "https://github.com/beonux/beonux-decisions", rev = "
 
 ## Requirements
 
-Rust 1.85 or later. The library has no dependencies and does not use the standard library. Running the tests also needs Make and Python 3. Checking the proofs needs x86-64 Linux; see [Development](#development).
+Rust 1.85 or later, which is that of Debian Stable. CI tests with it, and it goes up only when a release says so in the changelog. The library has no dependencies and does not use the standard library. Running the tests also needs Make and Python 3. Checking the proofs needs x86-64 Linux; see [Development](#development).
 
 ---
 
 ## Quick Start
 
-```sh
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-decisions.git
-cd beonux-decisions
-make test
+Ask whether a disk may be erased. A disk that something still uses is refused:
+
+```rust
+use beonux_decisions::may_erase;
+
+let (whole, read_only, in_use) = (true, false, true);
+assert!(!may_erase(whole, read_only, in_use, 64_000_000_000, 32_212_254_720));
 ```
+
+[Using the decisions](docs/USER-MANUAL.md) shows each one in the same way. `make test` runs every example of both pages.
 
 ---
 
@@ -151,7 +156,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 ## Benchmarks
 
-Not measured. Each function is a few operations on numbers, with no loops and no memory allocation.
+`make bench` measures every decision a million times, and prints the fastest of five rounds. On a MacBook Air with an M1 chip each took between 1 and 5 billionths of a second. Each is a few operations on numbers, without a loop and without memory of its own.
 
 ---
 
@@ -214,12 +219,15 @@ The last two need x86-64 Linux. CI runs them on every push. See [DEVELOPMENT.md]
 
 A proof covers what its specification says and nothing more. Anneal is an early release, and its authors say it is not yet a trustworthy judge of whether a program is correct. [How far to trust the proofs](docs/ASSURANCE.md) lists what is and is not covered.
 
+Fuzzers compare every decision with a second, slower way to reach it, on random numbers. They run for each pull request and every night, and `make test` replays the numbers that were kept.
+
 Report vulnerabilities through the [beonux-decisions security policy](SECURITY.md), not in public issues.
 
 ---
 
 ## Documentation
 
+- [Using the decisions](docs/USER-MANUAL.md)
 - [The library](src/lib.rs)
 - [What each function must do](proofs/anneal/Spec.lean)
 - [How far to trust the proofs](docs/ASSURANCE.md)

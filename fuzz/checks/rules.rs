@@ -46,28 +46,29 @@ fn rank([major, minor, patch, build]: [u32; 4]) -> u128 {
     version_rank(major, minor, patch, build)
 }
 
-/// Of three versions: their order, the one to go back to, and the one to offer.
-fn versions(bytes: &mut Bytes) {
-    let (running, one, two) = (bytes.version(), bytes.version(), bytes.version());
-    let (one_good, two_good) = (bytes.yes(), bytes.yes());
-    assert_eq!(rank(one).cmp(&rank(two)), one.cmp(&two));
+/// A version, and whether it is good.
+type Copy = ([u32; 4], bool);
 
-    let newest_older = [(one, one_good), (two, two_good)]
+/// Of two copies, at most one is started: the newest good one that is older.
+fn way_back(running: [u32; 4], one: Copy, two: Copy) {
+    let newest_older = [one, two]
         .into_iter()
         .filter(|(version, good)| *good && *version < running)
         .map(|(version, _)| version)
         .max();
-    let back = |this, good, other, other_good| {
-        is_fallback(rank(running), rank(this), good, rank(other), other_good)
-    };
-    assert_eq!(
-        back(one, one_good, two, two_good),
-        one_good && newest_older == Some(one)
-    );
-    assert_eq!(
-        back(two, two_good, one, one_good),
-        two_good && newest_older == Some(two)
-    );
+    for ((this, good), (other, other_good)) in [(one, two), (two, one)] {
+        assert_eq!(
+            is_fallback(rank(running), rank(this), good, rank(other), other_good),
+            good && newest_older == Some(this)
+        );
+    }
+}
+
+/// Of three versions: their order, the one to go back to, and the one to offer.
+fn versions(bytes: &mut Bytes) {
+    let (running, one, two) = (bytes.version(), bytes.version(), bytes.version());
+    assert_eq!(rank(one).cmp(&rank(two)), one.cmp(&two));
+    way_back(running, (one, bytes.yes()), (two, bytes.yes()));
 
     let known = bytes.yes();
     let failed = known.then_some(two);

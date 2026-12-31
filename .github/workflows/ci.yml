@@ -36,6 +36,7 @@ jobs:
           persist-credentials: false
       - run: rustup component add llvm-tools
       - run: shellcheck scripts/*.sh
+      # One system is enough: the library touches none, and compiles the same numbers everywhere.
       - name: Run repository checks
         run: make test coverage bench
 

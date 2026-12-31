@@ -4,4 +4,3 @@
 # Functions over the limits of scripts/complexity_check.py when the gate was
 # added. None may get worse, and the list only gets shorter:
 # python3 -I scripts/complexity_check.py --update
-fuzz/checks/rules.rs::versions halstead=33.375

@@ -29,3 +29,7 @@ Anneal 0.2.0-alpha.19 checks the compiled code against the proofs. `make anneal-
 | `dtolnay/rust-toolchain` | by commit | Installs the current stable Rust |
 | `github/codeql-action` | by commit | Looks for weaknesses, and takes the reports of the other scanners |
 | `ossf/scorecard-action` | by commit | Measures how this repository is kept |
+
+## Known faults in these
+
+The library takes nothing, so no fault of another crate can reach it. `fuzz/Cargo.lock` holds the only crates of others, and Dependabot reports a known fault in one of them. No second program looks for them.

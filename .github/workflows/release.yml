@@ -32,13 +32,14 @@ jobs:
     permissions:
       contents: read
       actions: read # to ask how the checks of this commit ended
+      security-events: read # to ask whether CodeQL has an open finding
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Every file names the same version
         run: python3 -I scripts/check_versions.py
-      - name: The tag is signed and names that version, and all checks of its commit passed
+      - name: The tag is signed and names that version, all checks of its commit passed, and CodeQL found nothing
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,8 +48,11 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$(python3 -I scripts/check_versions.py --print)"
           tag=$(gh api "$repository/git/ref/tags/$GITHUB_REF_NAME" --jq 'select(.object.type == "tag").object.sha')
           test "$(gh api "$repository/git/tags/$tag" --jq .verification.verified)" = true
-          runs=$(gh api "$repository/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
-          test "$runs" -gt 0
+          for workflow in ci.yml codeql.yml; do
+            runs=$(gh api "$repository/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
+            test "$runs" -gt 0
+          done
+          test "$(gh api "$repository/code-scanning/alerts?state=open&tool_name=CodeQL" --jq length)" = 0
 
   source:
     name: Source and list of parts

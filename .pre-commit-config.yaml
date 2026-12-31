@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# The same commands as in CI. Nothing is fetched, so there is no second list of versions.
+repos:
+  - repo: local
+    hooks:
+      - id: check
+        name: make check
+        entry: make check
+        language: system
+        pass_filenames: false

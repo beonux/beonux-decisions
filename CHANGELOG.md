@@ -12,6 +12,9 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- A page shows how to use each decision, and the tests run every example of it and of the README.
+- `make check` looks at the form and the spelling of the pages.
+- No function is over a limit any more.
 - `make release` rehearses a release: it makes the files twice, compares them, and tests the source by itself. A signed tag makes a draft, and the owner publishes it.
 - `KEYS.asc` has the owner's keys, and `docs/VERIFYING.md` says how to check a commit, a tag and a file with them.
 - `docs/DEPENDENCIES.md` gives the reason for each tool from elsewhere, and `make check` fails when one has none.

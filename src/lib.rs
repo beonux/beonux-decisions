@@ -191,3 +191,9 @@ pub fn may_read(policy_read: bool, allowed: bool, inside: bool, left_out: bool) 
 pub fn may_offer(running: u128, candidate: u128, failure_known: bool, failed: u128) -> bool {
     (running < candidate) & !(failure_known & (candidate == failed))
 }
+
+/// The examples of the pages, run by `cargo test`. Nobody else sees this.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+#[doc = include_str!("../docs/USER-MANUAL.md")]
+struct Pages;

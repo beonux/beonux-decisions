@@ -7,12 +7,12 @@ description = "The decisions beonux makes about versions, updates and disks, che
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/beonux/beonux-decisions"
 homepage = "https://beonux.com"
-documentation = "https://docs.rs/beonux-decisions"
+documentation = "https://docs.beonux.com/manuals/decisions/"
 readme = "README.md"
 keywords = ["versions", "updates", "partitions", "lean", "no-std"]
 categories = ["algorithms", "os"]
 # What a person who uses the crate needs. The proofs and scripts stay in the repository.
-include = ["/src", "/tests", "/fuzz/checks", "/fuzz/corpus", "/benches", "/README.md", "/CHANGELOG.md", "/LICENSE", "/LICENSES"]
+include = ["/src", "/tests", "/fuzz/checks", "/fuzz/corpus", "/benches", "/README.md", "/docs/USER-MANUAL.md", "/CHANGELOG.md", "/LICENSE", "/LICENSES"]
 publish = false
 
 [[bench]]

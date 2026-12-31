@@ -219,7 +219,7 @@ The last two need x86-64 Linux. CI runs them on every push. See [DEVELOPMENT.md]
 
 A proof covers what its specification says and nothing more. Anneal is an early release, and its authors say it is not yet a trustworthy judge of whether a program is correct. [How far to trust the proofs](docs/ASSURANCE.md) lists what is and is not covered.
 
-Fuzzers compare every decision with a second, slower way to reach it, on random numbers. They run for each pull request and every night, and `make test` replays the numbers that were kept.
+Fuzzers compare every decision with a second, slower way to reach it, on random numbers. They run for each pull request, and every night from the first release on. `make test` replays the numbers that were kept.
 
 Report vulnerabilities through the [beonux-decisions security policy](SECURITY.md), not in public issues.
 

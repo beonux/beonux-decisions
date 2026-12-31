@@ -2,7 +2,7 @@
 
 # Decisions about beonux-decisions
 
-Each page says what was decided, why, and what follows from it. A decision that no longer holds stays here and names the one that replaced it. That the most dangerous decisions of Beonux are proved at all is [ADR 0009 of beonux-core](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/adr/0009-proved-decisions.md).
+Each page says what was decided, why, and what follows from it. A decision that no longer holds stays here and names the one that replaced it. That the most dangerous decisions of Beonux are proved at all is [ADR 0009 of beonux-core](https://github.com/beonux/beonux-core/blob/main/docs/adr/0009-proved-decisions.md).
 
 | Decision | Date |
 | :--- | :--- |

@@ -235,7 +235,7 @@ Report vulnerabilities through the [beonux-decisions security policy](SECURITY.m
 - [What it takes from others](docs/DEPENDENCIES.md)
 - [For packagers](docs/PACKAGING.md)
 - [Check who signed it](docs/VERIFYING.md)
-- [The Beonux plan](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/IMPLEMENTATION-PLAN.md)
+- [The Beonux plan](https://github.com/beonux/beonux-core/blob/main/docs/IMPLEMENTATION-PLAN.md)
 
 ---
 

@@ -197,7 +197,7 @@ assert!(dev < release && release < next);
 
 ## When not to use beonux-decisions
 
-This is not the operating system. It is a small library that says yes or no. The desktop image is built in [beonux-core](https://github.com/beonux/beonux-core), and the live USB in [beonux-iso](https://github.com/beonux/beonux-iso).
+This is not the operating system. It is a small library that says yes or no. The desktop image, which is also the USB stick, is built in [beonux-core](https://github.com/beonux/beonux-core).
 
 Do not use it to read version text: it takes numbers that have already been read. It is written for Beonux, so other projects are better served by a general version library.
 

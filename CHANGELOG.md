@@ -15,16 +15,15 @@ All notable changes to this project will be documented in this file.
 - `make check` refuses a page that shows a command which the Makefile does not know.
 - A page shows how to use each decision, and the tests run every example of it and of the README.
 - `make check` looks at the form and the spelling of the pages.
-- No function is over a limit any more.
 - A release brings its list of parts in both usual forms, SPDX and CycloneDX.
 - `make release` rehearses a release: it makes the files twice, compares them, and tests the source by itself. A signed tag makes a draft, and the owner publishes it.
 - `KEYS.asc` has the owner's keys, and `docs/VERIFYING.md` says how to check a commit, a tag and a file with them.
 - `docs/DEPENDENCIES.md` gives the reason for each tool from elsewhere, and `make check` fails when one has none.
 - Four decision records in `docs/adr/`, a page for packagers, and a container that has everything `make test` needs. CI builds the container and uses it.
 - A security report gets an answer within 14 days.
-- A check for functions that are hard to read (`make complexity`), of every Rust and Python file. The one that is over a limit may not get worse.
+- `make complexity` checks that no Rust or Python function is over a limit.
 - Compare each decision with a second, slower way to reach it, on random numbers. ClusterFuzzLite does it for every pull request and each night, and `make test` replays the inputs that were kept.
-- Fail when a region of the Rust code never runs in a test. All 39 do.
+- Every region of the Rust code runs in a test, or the check fails.
 - The crate says what crates.io shows: its page, its words and its place. Nothing is published yet.
 - Add `version_rank`, which puts versions in order, with a proof checked by Anneal.
 - Add `has_passed_trial`, which says whether a new system may be kept, with a proof checked by Anneal.
